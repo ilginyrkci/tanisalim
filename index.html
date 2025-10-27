@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanışma Ön Kayıt Formu (Validasyonlu)</title>
+    <style>
+        /* ... CSS kısmı önceki ile aynı ... */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60; 
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        p.description {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        h3 {
+            color: #ff6f91;
+            border-bottom: 2px solid #ff6f91;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4a4a4a;
+        }
+
+        /* input, textarea ve select için ortak stil */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"], /* Yeni eklenen type */
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #ff6f91;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6f91; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #d81b60;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Tanışma Başvurusu</h1>
+        <p class="description">İdeal partnerinizi bulabilmemiz için lütfen tüm soruları samimiyetle yanıtlayın. Bu form gizli tutulacaktır.</p>
+        
+        <form action="https://formsubmit.co/yilginhabibe@gmail.com" method="POST">
+            
+            <input type="hidden" name="_next" value="https://formsubmit.co/tesekkurler.html">
+            <input type="hidden" name="_subject" value="ULTRA DETAYLI YENİ BAŞVURU GELDİ!">
+            
+            
+            <h3>1. Temel Kişisel Bilgiler</h3>
+            
+            <div class="form-group">
+                <label for="name">Adınız ve Soyadınız:</label>
+                <input type="text" id="name" name="Ad Soyad" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-posta Adresiniz (Size Ulaşabilmemiz İçin):</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Yaşınız:</label>
+                <input type="number" id="age" name="Yaş" required placeholder="Sadece sayı (örn: 28)" min="18" max="99">
+            </div>
+            
+            <div class="form-group">
+                <label for="city">Hangi Şehirde Yaşıyorsunuz?</label>
+                <input type="text" id="city" name="Şehir" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="height">Boyunuz (cm):</label>
+                <input type="number" id="height" name="Boy" required placeholder="Örnek: 175" min="100" max="250">
+            </div>
+            
+            <div class="form-group">
+                <label for="job">Mesleğiniz / Eğitim Durumunuz:</label>
+                <input type="text" id="job" name="Meslek/Eğitim" required>
+            </div>
+            
+            
+            <h3>2. Yaşam Tarzı ve Alışkanlıklar</h3>
+            
+            <div class="form-group">
+                <label for="relationship_status">Mevcut İlişki Durumunuz:</label>
+                <select id="relationship_status" name="İlişki Durumu" required>
+                    <option value="">Seçiniz</option>
+                    <option value="Hiç Olmadı">Hiç evlenmedim / Hiç ciddi ilişkim olmadı</option>
+                    <option value="Bekar">Bekar (Daha önce ciddi ilişkim/evliliğim oldu)</option>
+                    <option value="Boşanmış">Boşanmış (Çocuğu olmayan)</option>
+                    <option value="Boşanmış Çocuklu">Boşanmış (Çocuğu olan)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="children">Çocuk İsteğiniz Var Mı?</label>
+                <select id="children" name="Çocuk İsteği" required>
+                    <option value="">Seçiniz</option>
+                    <option value="Evet">Evet, kesinlikle istiyorum</option>
+                    <option value="Hayır">Hayır, istemiyorum</option>
+                    <option value="Kararsız">Emin değilim / Duruma göre değişir</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pet">Evcil Hayvan Sevgisi:</label>
+                <select id="pet" name="Evcil Hayvan Sevgisi" required>
+                    <option value="">Seçiniz</option>
+                    <option value="Severim Var">Severim ve Evimde hayvanım var</option>
+                    <option value="Severim Yok">Severim ama evimde hayvanım yok</option>
+                    <option value="Uzak Dururum">Hayvanlardan uzak durmayı tercih ederim</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="smoking">Sigara Kullanımı:</label>
+                <select id="smoking" name="Sigara Kullanımı" required>
+                    <option value="">Seçiniz</option>
+                    <option value="Kullanmıyorum">Kesinlikle Kullanmıyorum</option>
+                    <option value="Sosyal">Sosyal İçiciyim</option>
+                    <option value="Düzenli">Düzenli Kullanıyorum</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="alcohol">Alkol Kullanımı:</label>
+                <select id="alcohol" name="Alkol Kullanımı" required>
+                    <option value="">Seçiniz</option>
+                    <option value="Kullanmıyorum">Kullanmıyorum</option>
+                    <option value="Arada">Arada sırada, sosyal ortamlarda</option>
+                    <option value="Düzenli">Düzenli tüketiyorum</option>
+                </select>
+            </div>
+            
+            
+            <h3>3. Kişilik ve İlgi Alanları</h3>
+
+            <div class="form-group">
+                <label for="hobbies">Başlıca İlgi Alanlarınız ve Hobileriniz (Virgülle Ayırarak):</label>
+                <textarea id="hobbies" name="Hobiler" rows="3" required placeholder="Örn: Kitap okumak, Doğa yürüyüşü, Yazılım, Yoga"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="movie">En Sevdiğiniz Film/Dizi Türü:</label>
+                <input type="text" id="movie" name="Favori Film/Dizi" required placeholder="Örn: Bilim Kurgu, Romantik Komedi">
+            </div>
+
+            <div class="form-group">
+                <label for="music">En Sevdiğiniz Müzik Türü:</label>
+                <input type="text" id="music" name="Favori Müzik" required placeholder="Örn: Caz, Türk Halk Müziği, Pop">
+            </div>
+            
+            
+            <h3>4. İlişkiden Beklentiler</h3>
+            
+            <div class="form-group">
+                <label for="about">Kendinizi Kısaca Tanıtın (5-6 Cümle) ve İlişkiden Beklentileriniz Nelerdir?</label>
+                <textarea id="about" name="Tanıtım ve Beklenti" rows="5" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="ideal_partner">Partnerinizde Olmazsa Olmaz Özellikler Nelerdir?</label>
+                <textarea id="ideal_partner" name="Partnerden Beklentiler" rows="3" required placeholder="Örn: Dürüstlük, espri yeteneği, gezmeyi sevmesi..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="first_contact">Size nasıl ulaşılmasını tercih edersiniz? (Mail/Telefon/WhatsApp):</label>
+                <input type="text" id="first_contact" name="İlk İletişim Tercihi" required>
+            </div>
+            
+            <button type="submit">Başvuruyu Gönder</button>
+            
+        </form>
+    </div>
+</body>
+</html>
